@@ -4,7 +4,7 @@ This page contains a summary of things that should be completed with each releas
 
 # Manual Tests (Before Release)
 
-* [Upgrade Operator From Previous Version](https://github.com/ThinkParQ/beegfs-csi-driver/wiki/Test:-Upgrade-Operator-From-Previous-Version).
+* [Upgrade Operator From Previous Version](https://github.com/ThinkParQ/beegfs-csi-driver/wiki/Test:-Upgrade-Operator-From-Previous-Version-(using-operator%E2%80%90sdk)).
 
 # Preparing to Release:
 
