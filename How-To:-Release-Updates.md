@@ -87,6 +87,12 @@ git commit -m "Add BeeGFS CSI driver v1.5.0
 Signed-off-by: McCormick, Joe <31295332+iamjoemccormick@users.noreply.github.com>"  # Notice these lines create a multiline commit message.
 git push --set-upstream origin beegfs-csi-driver-v1.5.0 
 ```
+OR use the -s option:
+```
+git commit -m "Add BeeGFS CSI driver v1.5.0" -s
+git log // Verify the commit message is properly formatted.
+git push --set-upstream origin beegfs-csi-driver-v1.5.0
+```
 
 * Use the GitHub GUI to submit a pull request from your branch to upstream/main.
 * Wait for tests/checks to complete and fix any issues that arise.
