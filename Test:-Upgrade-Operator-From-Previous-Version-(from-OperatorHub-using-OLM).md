@@ -2,6 +2,8 @@
 
 This test is intended to be run while publishing the new version of the Operator. It should be started before the new version is published, then used to verify the Operator is automatically upgraded to the new version after release. 
 
+> Note this test ONLY verifies the operator install from OperatorHub.
+
 # Prerequisites 
 
 * A clean Kubernetes cluster (no previous operator/CSI driver install) with the prerequisites needed to [Run Operator With OLM Integration Using kubectl](https://github.com/ThinkParQ/beegfs-csi-driver/blob/master/operator/docs/developer-docs.md#run-operator-with-olm-integration-using-kubectl).
@@ -9,7 +11,7 @@ This test is intended to be run while publishing the new version of the Operator
 
 # Steps 
 
-## Before Publishing the Operator
+## Step 1: Before Publishing the Operator
 
 * Create the following namespace, operator group, and subscription in Kubernetes with `kubectl apply -f <FILE>.yaml`:  
 
@@ -60,7 +62,7 @@ spec:
 * Use `kubectl describe pod -n beegfs-csi <POD>` to verify the container image/version used for the operator, CSI controller, and CSI node service(s). 
 * Run `kubectl get installplan -n beegfs-csi` and verify the install plan approval is set to automatic.
 
-## After Publishing the Operator
+## Step 2: After Publishing the Operator
 
 * After publishing the new Operator version, if all goes well the Operator and CSI driver should be automatically upgraded to the latest version (typically within an hour or two based on past experience). 
 * After the automatic upgrade occurs:
