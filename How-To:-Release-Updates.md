@@ -101,3 +101,5 @@ git push --set-upstream origin beegfs-csi-driver-v1.5.0
 
 * Complete step 2 of the [test to verify the operator automatically upgrade from from OperatorHub using OLM](https://github.com/ThinkParQ/beegfs-csi-driver/wiki/Test:-Upgrade-Operator-From-Previous-Version-(from-OperatorHub-using-OLM)).
 * On a fresh Kubernetes install (without the driver/operator installed) ensure the operator can be installed from OperatorHub using the installation command it provides.
+
+> Note we no longer have an easy way to verify the operator published for OpenShift.
