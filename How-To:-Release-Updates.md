@@ -35,6 +35,8 @@ As soon as a release candidate is ready (commit identified we plan to tag as the
 # Verify Release
 
 * Pull the tagged version of the driver image and verify its version: `docker run --rm -it ghcr.io/thinkparq/beegfs-csi-driver:latest --version`. 
+* Verify the driver and operator images are properly signed using Cosign and the public key for this release. 
+  * Update the release with the images by digest and cosign commands including the URL to the public key (cosign.pub) for this release.
 
 # Publishing the Operator
 
