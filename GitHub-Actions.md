@@ -30,6 +30,10 @@ Helpful references:
 
 * https://speedscale.com/blog/how-to-build-multi-arch-docker-images/
 * https://www.docker.com/blog/faster-multi-platform-builds-dockerfile-cross-compilation-guide/
+* On when to use `$BUILDPLATFORM` versus `$TARGETPLATFORM`
+  * https://docs.docker.com/build/building/multi-platform/#cross-compilation
+  * https://stackoverflow.com/questions/73978929/how-to-build-docker-image-for-multiple-platforms-with-cross-compile
+  * TL;DR: `$BUILDPLATFORM` is used for intermediate stages that cross compile or output non-platform specific results that can be copied into the target stage which should use `$TARGETPLATFORM`.
 
 ## Operator Notes
 
