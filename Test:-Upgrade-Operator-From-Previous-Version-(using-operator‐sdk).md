@@ -5,7 +5,16 @@ The purpose of this test is to  verify that upgrading from the previous operator
 # Prerequisites: 
 * A Kubernetes cluster with the prerequisites needed to [Run Operator With OLM Integration Using kubectl](https://github.com/ThinkParQ/beegfs-csi-driver/blob/master/operator/docs/developer-docs.md#run-operator-with-olm-integration-using-kubectl).
 * Access to the operator bundle for the previous and current version of the driver. 
-  * Only a limited number of test packages are retained. If needed checkout the tag for the previous version and follow these [steps](https://github.com/ThinkParQ/beegfs-csi-driver/blob/master/operator/docs/developer-docs.md#run-operator-with-olm-integration-using-kubectl) to generate the operator bundle for the previous version.
+  * Only a limited number of test packages are retained. If needed checkout the tag for the previous version and regenerate the operator bundle for the previous version and push it to a registry you have access to (note "-bundle" will automatically be appended to `IMAGE_TAG_BASE`):
+
+  ```
+  export VERSION=1.5.0
+  export IMAGE_TAG_BASE=ghcr.io/iamjoemccormick/test-beegfs-csi-driver-operator
+  make bundle-build bundle-push
+  ```
+  IMPORTANT: Note you do not want to remake the bundle, just build and push it. If you were to do a `make bundle` with `IMAGE_TAG_BASE` then the bundle would be regenerated with the controller image specified by `IMAGE_TAG_BASE`, not the actual release controller image (i.e., `ghcr.io/thinkparq/beegfs-csi-driver-operator`).
+
+* The K8s namespace `beegfs-csi` must already exist.
 
 # Steps:
 
