@@ -25,6 +25,8 @@ The purpose of this test is to  verify that upgrading from the previous operator
   * Wait for the driver to deploy successfully. 
 
 3. Deploy the current version of the operator using operator-sdk on the appropriate bundle built by GitHub actions: `operator-sdk run bundle-upgrade <IMAGE_NAME>-bundle:<TAG> -n beegfs-csi` 
+  
+  * IMPORTANT: This step cannot be done until the deployment manifests for the operator have been updated to reference the new version (even though it should not be tagged/released yet) and the updated bundle regenerated and committed. Otherwise running the bundle upgrade will fail for an error like `duplicate entry "beegfs-csi-driver-operator.v1.5.0"`. Note it is expected the updated operator is not yet pushed/tagged to `thinkparq/beegfs-csi-driver-operator:<VERSION>`, the bundles built by GitHub actions override the operator image to point to a test image like `ghcr.io/thinkparq/test-beegfs-csi-driver-operator:<GIT_COMMIT>` (the version the operator-sdk cares about in the bundle is different than the image tag).
 
 4. Verify the following:
 * The operator pod has been recreated.
