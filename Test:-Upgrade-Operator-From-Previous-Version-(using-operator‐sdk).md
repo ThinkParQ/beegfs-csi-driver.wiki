@@ -20,7 +20,7 @@ The purpose of this test is to  verify that upgrading from the previous operator
 
 1. Deploy the previous version of the operator using operator-sdk using the canonical bundle image created for it on the last release: `operator-sdk run bundle <IMAGE_NAME>-bundle:<TAG> -n beegfs-csi`
 
-2. Deploy a BeegfsDriver custom resource:
+2. Deploy a BeegfsDriver custom resource: `kubectl apply -f config/samples/beegfs_v1_beegfsdriver.yaml -n beegfs-csi`
   * Ensure not to accidentally specify `containerImageOverrides` to ensure we can test the upgrade.
   * Wait for the driver to deploy successfully. 
 
@@ -32,10 +32,12 @@ The purpose of this test is to  verify that upgrading from the previous operator
 * The operator pod has been recreated.
 * The operator pod is running the latest image version.
 * The operator pod logs indicate it updated the controller service StatefulSet and node service DaemonSet (more than 1 operator pod).
+
+The following resources should be recreated and have their images updated to the new version, but will have failed to start because the new image is not yet externally available: 
+
 * The controller service pod has been recreated.
-* The controller service StatefulSet is running the latest image version.
-* All node service pods have been recreated
-* The node service DaemonSet is running the latest image version
-* A properly configured examples/k8s/dyn runs correctly (may need to add a label so a proper node is selected)
+* The controller service StatefulSet is running the latest image version (`kubectl describe statefulset -n beegfs-csi`).
+* All node service pods have been recreated 
+* The node service DaemonSet is running the latest image version (`kubectl describe ds -n beegfs-csi`).
 
 5. If desired cleanup by running: `operator-sdk cleanup beegfs-csi-driver-operator -n beegfs-csi`
