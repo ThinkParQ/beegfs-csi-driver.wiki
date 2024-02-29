@@ -104,6 +104,7 @@ git push --set-upstream origin beegfs-csi-driver-v1.5.0
 
 * Use the GitHub GUI to submit a pull request from your branch to upstream/main.
 * Wait for tests/checks to complete and fix any issues that arise.
+  * Depending on what checks failed, you may not need to re-release the driver and/or operator and can simply fix the bundle. For example if there is some new field that needs to be set in the bundle. In this scenario update the bundle in the `beegfs-csi-driver` repo, unstage the commit in the affected community-operator fork(s) with `git reset HEAD^`, copy the updated bundle then commit and force push the changes with git push --force. This will also force push the commit to your PR(s). Once the checks are all passing don't forget to commit the updated bundle to the master branch of the `beegfs-csi-driver` repo.
 
 # Verify Published Operator
 
