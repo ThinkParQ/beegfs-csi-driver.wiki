@@ -19,3 +19,7 @@ Quick start guide to setting up a development environment to work on and test th
   * Follow the Operator Developer docs steps to setup a [development environment](https://github.com/ThinkParQ/beegfs-csi-driver/blob/master/operator/docs/developer-docs.md#development-environment) in the Operator SDK developer docs.
   * Install the prerequisites to [Run Operator with OLM Integration Using kubectl](https://github.com/ThinkParQ/beegfs-csi-driver/blob/master/operator/docs/developer-docs.md#run-operator-with-olm-integration-using-kubectl). 
 
+### Development Process 
+
+* Often you will want to build a container image locally then test that image inside Minikube. To point your terminal to use the docker daemon inside minikube run `eval $(minikube docker-env)` ([reference](https://minikube.sigs.k8s.io/docs/handbook/pushing/#1-pushing-directly-to-the-in-cluster-docker-daemon-docker-env)).
+
