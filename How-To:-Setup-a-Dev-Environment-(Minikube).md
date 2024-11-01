@@ -18,8 +18,8 @@ minikube ssh
 sudo su
 apt-get update
 apt-get install wget -y
-wget -q https://www.beegfs.io/release/beegfs_7.4.3/gpg/GPG-KEY-beegfs -O- | apt-key add -
-wget -P /etc/apt/sources.list.d/ https://www.beegfs.io/release/beegfs_7.4.3/dists/beegfs-focal.list
+wget -q https://www.beegfs.io/release/beegfs_7.4.5/gpg/GPG-KEY-beegfs -O- | apt-key add -
+wget -P /etc/apt/sources.list.d/ https://www.beegfs.io/release/beegfs_7.4.5/dists/beegfs-focal.list
 apt-get update
 apt-get install beegfs-utils -y
 wget -P /etc/beegfs/ https://raw.githubusercontent.com/ThinkParQ/beegfs/master/client_module/build/dist/etc/beegfs-client.conf
@@ -28,7 +28,7 @@ exit
 ```
 * (optional) If required install kubectl and setup an symbolic link:
   * `minikube kubectl -- get pods -A`
-  * `ln -s $(which minikube) /usr/local/bin/kubectl` (note simply setting up an alias doesn't work with the OLM setup script)
+  * `sudo ln -s $(which minikube) /usr/local/bin/kubectl` (note simply setting up an alias doesn't work with the OLM setup script)
 * Verify installation: `kubectl get pod -A`
 * (optional) If you want to work on the operator:
   * Follow the Operator Developer docs steps to setup a [development environment](https://github.com/ThinkParQ/beegfs-csi-driver/blob/master/operator/docs/developer-docs.md#development-environment) in the Operator SDK developer docs.
