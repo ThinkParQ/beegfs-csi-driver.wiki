@@ -64,7 +64,16 @@ While the [developer docs](https://github.com/ThinkParQ/beegfs-csi-driver/blob/m
 * Point your terminal to use the docker daemon inside Minikube run `eval $(minikube docker-env)` ([reference](https://minikube.sigs.k8s.io/docs/handbook/pushing/#1-pushing-directly-to-the-in-cluster-docker-daemon-docker-env)).
 * Copy the default developer K8s deployment manifest from `deploy/k8s/overlays/dev-default` to `deploy/k8s/overlays/dev` and modify `dev/patches/image-pull-policy.yaml` so that `imagePullPolicy: Never` (for both the `StatefulSet` and `DaemonSet`.
 
-Now you can just modify/rebuild the driver then directly build containers with `make container` and skip pushing them to an external registry before running `kubectl apply -k deploy/k8s/overlays/dev/`. 
+Now you can just modify/rebuild the driver then directly build containers with:
+
+```
+# For arm64:
+make BUILD_PLATFORMS="linux arm64 arm64 arm64" container
+# For amd64 (x86-64)
+make BUILD_PLATFORMS="linux amd64 amd64 amd64" container
+```
+
+Then skip pushing them to an external registry before running `kubectl apply -k deploy/k8s/overlays/dev/`. 
  
 
 
