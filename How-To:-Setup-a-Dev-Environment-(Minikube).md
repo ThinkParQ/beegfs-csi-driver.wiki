@@ -13,6 +13,8 @@ Quick start guide to setting up a development environment to work on and test th
 * Add your user to the docker group: `sudo usermod -aG docker $USER && newgrp docker`
 * Start Minikube: `minikube start`
 * Install prerequisites into Minikube container (adjust BeeGFS version as needed):
+
+BeeGFS 7:
 ```
 minikube ssh
 sudo su
@@ -22,6 +24,20 @@ wget -q https://www.beegfs.io/release/beegfs_7.4.5/gpg/GPG-KEY-beegfs -O- | apt-
 wget -P /etc/apt/sources.list.d/ https://www.beegfs.io/release/beegfs_7.4.5/dists/beegfs-focal.list
 apt-get update
 apt-get install beegfs-utils -y
+wget -P /etc/beegfs/ https://raw.githubusercontent.com/ThinkParQ/beegfs/master/client_module/build/dist/etc/beegfs-client.conf
+exit
+exit
+```
+BeeGFS 8:
+```
+minikube ssh
+sudo su
+apt-get update
+apt-get install wget -y
+wget https://www.beegfs.io/release/beegfs_8.1/gpg/GPG-KEY-beegfs -O /etc/apt/trusted.gpg.d/beegfs.asc
+wget https://www.beegfs.io/release/beegfs_8.1/dists/beegfs-jammy.list -O /etc/apt/sources.list.d/beegfs.list
+apt-get update
+apt-get install beegfs-tools -y
 wget -P /etc/beegfs/ https://raw.githubusercontent.com/ThinkParQ/beegfs/master/client_module/build/dist/etc/beegfs-client.conf
 exit
 exit
