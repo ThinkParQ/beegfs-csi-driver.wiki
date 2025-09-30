@@ -74,6 +74,10 @@ make BUILD_PLATFORMS="linux amd64 amd64 amd64" container
 ```
 
 Then skip pushing them to an external registry before running `kubectl apply -k deploy/k8s/overlays/dev/`. 
- 
 
+Useful one-liners for development:
+
+```
+kubectl delete -k deploy/k8s/overlays/dev && make BUILD_PLATFORMS="linux arm64 arm64 arm64" container && kubectl apply -k deploy/k8s/overlays/dev
+``` 
 
