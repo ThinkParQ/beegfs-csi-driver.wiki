@@ -5,6 +5,7 @@ The purpose of this test is to  verify that upgrading from the previous operator
 # Prerequisites: 
 * A Kubernetes cluster with the prerequisites needed to [Run Operator With OLM Integration Using kubectl](https://github.com/ThinkParQ/beegfs-csi-driver/blob/master/operator/docs/developer-docs.md#run-operator-with-olm-integration-using-kubectl).
 * Access to the operator bundle for the previous and current version of the driver. 
+  * Check the commit hash for the previous release, for example [6752e2e8d38abaf05fac1e0ace7ee4ff6136eb40](https://github.com/ThinkParQ/beegfs-csi-driver/commit/6752e2e8d38abaf05fac1e0ace7ee4ff6136eb40) then see if there is still a matching tag for the [test-beegfs-csi-driver-operator-bundle package](https://github.com/ThinkParQ/beegfs-csi-driver/pkgs/container/test-beegfs-csi-driver-operator-bundle/versions).
   * Only a limited number of test packages are retained. If needed checkout the tag for the previous version and regenerate the operator bundle for the previous version and push it to a registry you have access to (note "-bundle" will automatically be appended to `IMAGE_TAG_BASE`):
 
   ```
